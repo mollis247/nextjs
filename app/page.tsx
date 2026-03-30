@@ -1,65 +1,89 @@
-import Image from "next/image";
+import { use } from "react";
+import { UserType } from "./types";
 
 export default function Home() {
+
+  // let name: string;
+  // let isMarried: boolean;
+  // let students: string[];
+  // const nums: Array<number> = [1, 2, 3, 4, 5];
+  // let age: number;
+  // let person: { name: string; age: number; isStudent: boolean };
+
+
+  const user:UserType = {
+    firstName: "John",
+    lastName: "Doe",
+    age: 30,
+    isMarried: false,
+    middleName: "Michael",
+    courses: ["Math", "Science", "History"]
+
+  };
+  user.firstName = "Jane"; // Valid
+  user.lastName = "Smith"; // Valid
+  user.age = 25; // Valid
+  user.isMarried = true; // Valid
+  user.middleName = "Elizabeth"; // Valid
+  user.courses?.push("English"); // Valid, using optional chaining
+
+
+
+  const Users:UserType[] = [
+    {
+      firstName: "Alice",
+      lastName: "Johnson",
+      isMarried: false,
+
+      
+    },
+    {
+      firstName: "Bob",
+      lastName: "Smith",
+      age: 28,
+      isMarried: true,
+    },
+  ];
+
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="text-2xl font-bold text-center mt-10 text-pink-700">
+      Lorem ipsum dolor sit amet consectetur adipisicing elit. Ducimus mollitia provident ipsam officiis quis suscipit esse qui sit quibusdam. Nesciunt necessitatibus molestias, aut officia excepturi, cum voluptatem nostrum ut incidunt aliquid veritatis minus ea ullam ad qui beatae aliquam consequatur eos accusantium reiciendis? Vero recusandae ea laboriosam, eum voluptatum ut?
+
+
+
+
+      <ul className="mx-auto my-20 w-fit">
+        <li className="list-decimal text-green-700">Home</li>
+        <li className="list-decimal text-green-700">About</li>
+        <li className="list-decimal text-green-700">Contact</li>
+        <li className="list-decimal text-green-700">Services</li>
+        <li className="list-decimal text-green-700">Blog</li>
+      </ul>
+
+
+
+
+      <div className="grid grid-cols-12 ">
+        <div className="h-60 bg-amber-300"></div>
+        <div className="h-60 bg-green-300 col-span-2" ></div>
+        <div className="h-60 bg-blue-300 grid-start-6"></div>
+        <div className="h-60 bg-emerald-300 col-span-2" ></div>
+      </div>
+
+
+      <div className="grid grid-cols-3 py-24 px-6 md:px-20 mx-auto">
+
+  <div className="h-120 bg-white col-span-2"></div>
+
+  <div className="h-120 bg-blue-500 col-span-1"></div>
+
+</div>
+      
     </div>
+
+      
+    
+    
   );
 }
